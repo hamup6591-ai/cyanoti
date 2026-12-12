@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سيانوتي - لتقنية المعلومات والاتصالات | دبي سيليكون أوسيس</title>
-    <meta name="description" content="سيانوتي لتقنية المعلومات والاتصالات ش.م.ح - شركة منطقة حرة مرخصة في دبي سيليكون أوسيس رقم 93021. تجارة أجهزة الحاسب والبرمجيات وإنشاء البنية التحتية لتقنية المعلومات.">
+    <title>سيانوتي - دليل تعبئة رصيد أوريدو الكويت | شحن وسداد فواتير</title>
+    <meta name="description" content="دليل إرشادي مستقل من سيانوتي لتقنية المعلومات والاتصالات حول تعبئة رصيد أوريدو الكويت، دفع الفواتير، الباقات والعروض. شركة مرخصة في دبي سيليكون أوسيس رقم 93021.">
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f5f5f5;color:#333;line-height:1.7}
@@ -12,11 +12,13 @@
         .hamburger{cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:8px;background:none;border:none}
         .hamburger span{display:block;width:28px;height:3px;background:#00838f;border-radius:2px;transition:.3s}
         .header-logo{font-size:1.3rem;font-weight:700;color:#00838f}
-        .lang-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border:2px solid #00838f;border-radius:25px;background:none;color:#00838f;font-weight:600;font-size:.9rem;transition:.3s;text-decoration:none}
+        .lang-toggle{display:flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid #00838f;border-radius:25px;background:none;color:#00838f;font-weight:600;font-size:.9rem;transition:.3s;text-decoration:none}
         .lang-toggle:hover{background:#00838f;color:#fff}
         .lang-toggle svg{width:20px;height:20px;fill:currentColor}
         .identity-bar{background:#f0fdfa;border-bottom:1px solid #b2dfdb;padding:10px 20px;text-align:center;font-size:.85rem;color:#555}
         .identity-bar strong{color:#00695c}
+        .disclaimer-banner{background:#fff8e1;border:2px solid #ffe082;padding:16px 24px;margin:0;font-size:.95rem;color:#555;line-height:1.8;text-align:center}
+        .disclaimer-banner strong{color:#e65100}
         .side-menu-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:2000}
         .side-menu-overlay.active{display:block}
         .side-menu{position:fixed;top:0;right:-300px;width:300px;height:100%;background:#fff;z-index:2001;transition:right .3s ease;padding:30px 20px;overflow-y:auto}
@@ -26,44 +28,39 @@
         .side-menu ul li{padding:12px 0;border-bottom:1px solid #eee}
         .side-menu ul li a{text-decoration:none;color:#333;font-size:1rem;font-weight:500;transition:.3s}
         .side-menu ul li a:hover{color:#00838f}
-
-        .hero{background:linear-gradient(135deg,#004d56 0%,#00838f 50%,#0097a7 100%);color:#fff;padding:70px 20px 60px;text-align:center;position:relative;overflow:hidden}
+        .hero{background:linear-gradient(135deg,#004d56 0%,#00838f 50%,#0097a7 100%);color:#fff;padding:55px 20px 45px;text-align:center;position:relative;overflow:hidden}
         .hero::before{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);pointer-events:none}
-        .hero h1{font-size:2.2rem;margin-bottom:12px;font-weight:800;position:relative}
+        .hero h1{font-size:2rem;margin-bottom:10px;font-weight:800;position:relative}
         .hero p{font-size:1.05rem;opacity:.92;max-width:700px;margin:0 auto 10px;position:relative}
-        .hero-subtitle{font-size:1.1rem;opacity:.8;margin-bottom:30px}
-        .hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px;position:relative}
-        .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:30px;font-size:.88rem;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-        .hero-badge svg{width:18px;height:18px;fill:#fff;flex-shrink:0}
-
+        .hero-subtitle{font-size:1rem;opacity:.75;margin-bottom:25px}
+        .guide-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:900px;margin:30px auto 0;padding:0 10px;position:relative}
+        .guide-step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:24px 18px;text-align:center;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);transition:.3s}
+        .guide-step:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+        .step-number{width:40px;height:40px;background:#fff;color:#00838f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;margin:0 auto 12px}
+        .guide-step h3{font-size:1rem;font-weight:700;margin-bottom:6px}
+        .guide-step p{font-size:.88rem;opacity:.9;line-height:1.5}
         .section-title{font-size:1.5rem;font-weight:700;color:#333;margin-bottom:20px;text-align:center;position:relative}
         .section-title::after{content:'';display:block;width:60px;height:4px;background:#00838f;margin:12px auto 0;border-radius:2px}
-
-        .services-section{max-width:1000px;margin:50px auto;padding:0 20px}
-        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-        .service-card{background:#fff;border-radius:16px;padding:35px 28px;box-shadow:0 2px 15px rgba(0,0,0,.05);transition:.3s;border:1px solid #e0f2f1;position:relative;overflow:hidden}
-        .service-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:#00838f;border-radius:0 2px 2px 0}
-        .service-card:hover{box-shadow:0 8px 30px rgba(0,131,143,.12);transform:translateY(-4px)}
-        .service-card svg{width:48px;height:48px;fill:#00838f;margin-bottom:16px}
-        .service-card h3{font-size:1.15rem;font-weight:700;color:#333;margin-bottom:10px}
-        .service-card p{font-size:.93rem;color:#666;line-height:1.8}
-
+        .content-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .info-card{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 2px 15px rgba(0,0,0,.05);margin-bottom:18px;border:1px solid #e0f2f1}
+        .info-card h3{font-size:1.1rem;font-weight:700;color:#00838f;margin-bottom:12px}
+        .info-card p,.info-card li{color:#555;font-size:.95rem;line-height:1.9}
+        .info-card ul{padding-right:20px;margin-top:8px}
+        .info-card ul li{margin-bottom:5px}
+        .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+        .plan-card{background:#fff;border-radius:14px;padding:28px 22px;box-shadow:0 2px 12px rgba(0,0,0,.04);border:1px solid #e0f2f1;text-align:center}
+        .plan-card h3{font-size:1.05rem;font-weight:700;color:#333;margin-bottom:8px}
+        .plan-type{display:inline-block;padding:4px 14px;background:#00838f;color:#fff;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:12px}
+        .plan-card p{font-size:.9rem;color:#666;line-height:1.6}
+        .plan-card ul{text-align:right;padding-right:16px;margin-top:10px}
+        .plan-card ul li{font-size:.88rem;color:#555;margin-bottom:4px;line-height:1.6}
+        .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+        .tip-card{background:#fff;border-radius:12px;padding:24px 22px;box-shadow:0 1px 10px rgba(0,0,0,.04);border-right:4px solid #00838f}
+        .tip-card h3{font-size:.98rem;font-weight:700;color:#333;margin-bottom:8px}
+        .tip-card p{font-size:.9rem;color:#666;line-height:1.7}
         .about-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
-        .about-card{background:#fff;border-radius:16px;padding:40px 30px;box-shadow:0 2px 15px rgba(0,0,0,.06)}
-        .about-card p{text-align:center;color:#555;font-size:1.02rem;line-height:1.9}
-
-        .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px}
-        .info-item{background:#f0fdfa;border-radius:12px;padding:20px;text-align:center;border:1px solid #b2dfdb}
-        .info-item .info-label{font-size:.82rem;color:#00838f;font-weight:600;margin-bottom:4px}
-        .info-item .info-value{font-size:.95rem;color:#333;font-weight:700}
-
-        .why-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
-        .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-        .why-card{background:#fff;border-radius:12px;padding:28px 24px;box-shadow:0 1px 10px rgba(0,0,0,.04);border-right:4px solid #00838f;text-align:center}
-        .why-card svg{width:40px;height:40px;fill:#00838f;margin-bottom:12px}
-        .why-card h3{font-size:1.05rem;font-weight:700;color:#333;margin-bottom:8px}
-        .why-card p{font-size:.92rem;color:#666;line-height:1.7}
-
+        .about-card{background:#fff;border-radius:16px;padding:35px 28px;box-shadow:0 2px 15px rgba(0,0,0,.05)}
+        .about-card p{text-align:center;color:#555;font-size:1rem;line-height:1.9}
         .faq-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
         .faq-item{background:#fff;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.04);overflow:hidden}
         .faq-question{width:100%;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;cursor:pointer;font-size:1rem;font-weight:600;color:#333;text-align:right;transition:.3s}
@@ -72,19 +69,13 @@
         .faq-item.active .faq-question .arrow{transform:rotate(180deg)}
         .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}
         .faq-answer-inner{padding:0 24px 20px;color:#666;line-height:1.8;font-size:.95rem}
-
-        .cta-section{background:linear-gradient(135deg,#004d56,#00838f);padding:50px 20px;text-align:center;color:#fff}
-        .cta-section h2{font-size:1.5rem;font-weight:700;margin-bottom:12px}
-        .cta-section p{font-size:1.05rem;opacity:.9;max-width:600px;margin:0 auto 25px}
-        .cta-btn{display:inline-block;padding:14px 36px;background:#fff;color:#00838f;border-radius:10px;font-size:1.1rem;font-weight:700;text-decoration:none;transition:.3s}
-        .cta-btn:hover{background:#e0f2f1;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
-
         .legal-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .disclaimer-box{background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:18px 24px;margin-bottom:20px;font-size:.93rem;color:#555;line-height:1.7;text-align:center}
+        .disclaimer-box strong{color:#e65100}
         .legal-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
         .legal-link{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#fff;border-radius:10px;text-decoration:none;color:#333;font-weight:500;box-shadow:0 1px 8px rgba(0,0,0,.04);transition:.3s}
         .legal-link:hover{box-shadow:0 4px 15px rgba(0,0,0,.1);color:#00838f}
         .legal-link svg{width:18px;height:18px;fill:#00838f;flex-shrink:0}
-
         .footer{background:#0d2b2f;color:#ccc;padding:50px 20px 30px}
         .footer-content{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
         .footer-col h3{color:#fff;font-size:1.1rem;margin-bottom:18px;position:relative}
@@ -95,20 +86,19 @@
         .footer-col ul li a{display:block}
         .footer-info-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
         .footer-info-item svg{width:18px;height:18px;fill:#4dd0e1;flex-shrink:0;margin-top:4px}
-        .footer-bottom{max-width:1100px;margin:30px auto 0;padding-top:20px;border-top:1px solid #1a3f44;text-align:center;font-size:.85rem;color:#7a9a9e}
-
+        .footer-bottom{max-width:1100px;margin:30px auto 0;padding-top:20px;border-top:1px solid #1a3f44;text-align:center;font-size:.82rem;color:#7a9a9e}
+        .footer-bottom .footer-disclaimer{margin-bottom:12px;font-size:.8rem;line-height:1.7;max-width:800px;margin-left:auto;margin-right:auto;color:#6a8a8e}
         .floating-banner{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#555;padding:12px 50px 12px 20px;font-size:.82rem;line-height:1.6;text-align:center;z-index:9999;box-shadow:0 -2px 15px rgba(0,0,0,.08);border-top:1px solid rgba(0,0,0,.06)}
         .floating-banner strong{color:#00695c}
         .floating-banner span{color:#00838f;font-weight:700}
-        .floating-banner-close{position:absolute;top:50%;left:auto;right:16px;transform:translateY(-50%);background:none;border:none;color:#999;font-size:1.3rem;cursor:pointer;padding:4px 8px;line-height:1}
+        .floating-banner-close{position:absolute;top:50%;left:auto;right:16px;transform:translateY(-50%);background:none;border:none;color:#999;font-size:1.3rem;cursor:pointer;padding:4px 8px}
         .floating-banner-close:hover{color:#333}
-
         @media(max-width:768px){
-            .hero h1{font-size:1.6rem}
+            .hero h1{font-size:1.5rem}
             .hero p{font-size:.95rem}
             .section-title{font-size:1.3rem}
             .footer-content{grid-template-columns:1fr;gap:30px}
-            .hero-badges{flex-direction:column;align-items:center}
+            .disclaimer-banner{font-size:.88rem;padding:14px 18px}
         }
     </style>
 </head>
@@ -129,13 +119,18 @@
     <strong>سيانوتي لتقنية المعلومات والاتصالات ش.م.ح</strong> | رخصة رقم: 93021 | دبي سيليكون أوسيس، الإمارات
 </div>
 
+<div class="disclaimer-banner">
+    <strong>إخلاء مسؤولية:</strong> هذا الموقع دليل إرشادي مستقل تديره <strong>شركة سيانوتي لتقنية المعلومات والاتصالات ش.م.ح</strong> (رخصة رقم: 93021) ولا يتبع لشركة أوريدو (Ooredoo) أو يمثلها رسمياً بأي شكل. جميع العلامات التجارية المذكورة ملك لأصحابها.
+</div>
+
 <div class="side-menu-overlay" id="menuOverlay"></div>
 <nav class="side-menu" id="sideMenu">
     <button class="side-menu-close" id="menuClose">&times;</button>
     <ul>
-        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#guide">دليل الشحن</a></li>
+        <li><a href="#plans">الباقات والخطط</a></li>
+        <li><a href="#tips">نصائح وإرشادات</a></li>
         <li><a href="#about">من نحن</a></li>
-        <li><a href="#why">لماذا نحن</a></li>
         <li><a href="#faq">الأسئلة الشائعة</a></li>
         <li><a href="#legal">الصفحات القانونية</a></li>
         <li><a href="#contact">تواصل معنا</a></li>
@@ -143,58 +138,155 @@
 </nav>
 
 <section class="hero">
-    <h1>سيانوتي لتقنية المعلومات والاتصالات</h1>
-    <p class="hero-subtitle">شريكك التقني في دبي سيليكون أوسيس</p>
-    <p>نوفر حلول تقنية متكاملة من أجهزة الحاسب والبرمجيات وأنظمة الاتصالات، مع خبرة متخصصة في إنشاء وتطوير البنية التحتية لتقنية المعلومات للشركات والمؤسسات.</p>
-    <div class="hero-badges">
-        <div class="hero-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-            شركة مرخصة - منطقة حرة
+    <h1>دليل تعبئة رصيد أوريدو الكويت</h1>
+    <p class="hero-subtitle">دليل إرشادي مستقل من سيانوتي لتقنية المعلومات والاتصالات</p>
+    <p>دليل شامل يساعدك على فهم طرق تعبئة رصيد أوريدو الكويت وسداد الفواتير واختيار الباقة المناسبة عبر القنوات الرسمية لأوريدو.</p>
+    <div class="guide-steps">
+        <div class="guide-step">
+            <div class="step-number">1</div>
+            <h3>تعرّف على الخدمة</h3>
+            <p>اقرأ المعلومات التفصيلية عن شحن الرصيد ودفع الفواتير</p>
         </div>
-        <div class="hero-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Dubai Silicon Oasis
+        <div class="guide-step">
+            <div class="step-number">2</div>
+            <h3>اختر الطريقة المناسبة</h3>
+            <p>قارن بين طرق الشحن المتاحة واختر ما يناسبك</p>
         </div>
-        <div class="hero-badge">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
-            رخصة رقم 93021
+        <div class="guide-step">
+            <div class="step-number">3</div>
+            <h3>جهّز بياناتك</h3>
+            <p>تأكد من تجهيز رقم الهاتف ووسيلة الدفع</p>
+        </div>
+        <div class="guide-step">
+            <div class="step-number">4</div>
+            <h3>أتمم عبر القنوات الرسمية</h3>
+            <p>توجه لتطبيق أو موقع أوريدو الرسمي لإتمام العملية</p>
         </div>
     </div>
 </section>
 
-<section class="services-section" id="services">
-    <h2 class="section-title">خدماتنا ومنتجاتنا</h2>
+<section class="content-section" id="guide" style="margin-top:50px">
+    <h2 class="section-title">دليل تعبئة رصيد أوريدو الكويت</h2>
     <br>
-    <div class="services-grid">
-        <div class="service-card">
-            <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
-            <h3>أجهزة الحاسب ولوازمه</h3>
-            <p>توفير أجهزة الحاسب المكتبية والمحمولة والخوادم (سيرفرات) ولوازمها من شاشات وطابعات ووحدات تخزين وملحقات بأفضل المواصفات والأسعار التنافسية من أبرز العلامات التجارية العالمية.</p>
+
+    <div class="info-card">
+        <h3>طرق تعبئة الرصيد المتاحة</h3>
+        <p>توفر أوريدو الكويت عدة طرق رسمية لتعبئة الرصيد:</p>
+        <ul>
+            <li><strong>تطبيق أوريدو الرسمي:</strong> حمّل التطبيق من App Store أو Google Play وقم بالتعبئة مباشرة عبر بطاقة الائتمان أو الخصم. التطبيق يدعم التعبئة لرقمك أو لأرقام أخرى.</li>
+            <li><strong>الموقع الإلكتروني الرسمي:</strong> زيارة موقع أوريدو الكويت الرسمي واستخدام خدمة التعبئة الإلكترونية عبر الإنترنت بأمان.</li>
+            <li><strong>بطاقات التعبئة:</strong> شراء بطاقات الشحن من الجمعيات التعاونية ومحلات الهواتف ومنافذ البيع المعتمدة في الكويت.</li>
+            <li><strong>أجهزة الخدمة الذاتية:</strong> أجهزة الكيوسك المنتشرة في المولات والأماكن العامة توفر خدمة التعبئة على مدار الساعة.</li>
+            <li><strong>التطبيقات المصرفية:</strong> معظم البنوك الكويتية (بنك الكويت الوطني، بيتك، بوبيان وغيرها) توفر تعبئة رصيد أوريدو عبر تطبيقاتها.</li>
+            <li><strong>الاتصال بالرقم المختصر:</strong> اطلب *122# من هاتف أوريدو لتعبئة الرصيد عبر بطاقة الشحن.</li>
+        </ul>
+    </div>
+
+    <div class="info-card">
+        <h3>كيفية سداد فاتورة أوريدو</h3>
+        <p>لمشتركي خطوط الفوترة (آجلة الدفع)، تتوفر عدة طرق لسداد الفاتورة:</p>
+        <ul>
+            <li><strong>السداد عبر التطبيق:</strong> افتح تطبيق أوريدو ← قسم "فواتيري" ← اختر "سداد الفاتورة" ← أدخل بيانات الدفع وأكد العملية.</li>
+            <li><strong>السداد عبر الموقع:</strong> سجّل دخولك في حسابك على موقع أوريدو الرسمي واستخدم خدمة سداد الفواتير.</li>
+            <li><strong>السداد في الفروع:</strong> زيارة أحد فروع أوريدو المنتشرة في الكويت والسداد نقداً أو ببطاقة.</li>
+            <li><strong>الخصم التلقائي:</strong> تفعيل خدمة الخصم الآلي من حسابك البنكي للسداد الشهري التلقائي.</li>
+            <li><strong>عبر البنوك:</strong> السداد من خلال ماكينات الصرف الآلي (ATM) أو التطبيقات المصرفية للبنوك الكويتية.</li>
+        </ul>
+    </div>
+
+    <div class="info-card">
+        <h3>الاستعلام عن الرصيد والاستهلاك</h3>
+        <p>يمكنك معرفة رصيدك واستهلاكك في أوريدو الكويت بعدة طرق:</p>
+        <ul>
+            <li><strong>كود USSD:</strong> اطلب *121# من هاتفك لمعرفة الرصيد المتبقي فوراً.</li>
+            <li><strong>تطبيق أوريدو:</strong> يعرض الرصيد وتفاصيل الاستهلاك مباشرة في الصفحة الرئيسية.</li>
+            <li><strong>رسالة SMS:</strong> أرسل "BAL" إلى 121 لاستلام رسالة بتفاصيل الرصيد.</li>
+            <li><strong>خدمة العملاء:</strong> اتصل على 121 من خط أوريدو للاستعلام عبر ممثل خدمة العملاء.</li>
+        </ul>
+    </div>
+
+    <div class="info-card">
+        <h3>تحويل الرصيد بين الأرقام</h3>
+        <p>يمكنك تحويل رصيد من رقمك إلى رقم أوريدو آخر في الكويت:</p>
+        <ul>
+            <li>اطلب *122*رقم المستفيد*المبلغ# من هاتفك</li>
+            <li>أو عبر تطبيق أوريدو من قسم "تحويل الرصيد"</li>
+            <li>الحد الأدنى للتحويل عادةً 1 دينار كويتي</li>
+            <li>قد تُطبق رسوم بسيطة على عملية التحويل</li>
+        </ul>
+    </div>
+</section>
+
+<section class="content-section" id="plans">
+    <h2 class="section-title">أنواع الباقات والخطط</h2>
+    <br>
+    <div class="plans-grid">
+        <div class="plan-card">
+            <span class="plan-type">مسبقة الدفع</span>
+            <h3>خطوط الدفع المسبق</h3>
+            <p>خطوط بريبيد للتحكم الكامل في الإنفاق:</p>
+            <ul>
+                <li>تعبئة الرصيد حسب الحاجة بدون عقد</li>
+                <li>باقات إنترنت يومية وأسبوعية وشهرية</li>
+                <li>باقات مكالمات محلية ودولية</li>
+                <li>عروض وخصومات متجددة</li>
+                <li>صلاحية الخط تعتمد على آخر تعبئة</li>
+            </ul>
         </div>
-        <div class="service-card">
-            <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
-            <h3>نظم وبرامج الحاسب</h3>
-            <p>تجارة وتوفير أنظمة التشغيل والبرمجيات المتخصصة وحلول إدارة الأعمال (ERP) وبرامج الحماية والأمن السيبراني وتراخيص البرمجيات بأنواعها للشركات والأفراد.</p>
+        <div class="plan-card">
+            <span class="plan-type">آجلة الدفع</span>
+            <h3>خطوط الفوترة الشهرية</h3>
+            <p>خطوط بوستبيد بفاتورة شهرية ثابتة:</p>
+            <ul>
+                <li>فاتورة شهرية بمبلغ محدد</li>
+                <li>حزم بيانات وإنترنت أكبر</li>
+                <li>دقائق مكالمات مشمولة بالباقة</li>
+                <li>إمكانية اقتناء أجهزة بالتقسيط</li>
+                <li>خدمات مميزة وامتيازات حصرية</li>
+            </ul>
         </div>
-        <div class="service-card">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-            <h3>أجهزة الاتصالات</h3>
-            <p>توفير أحدث أجهزة ومعدات الاتصالات من أنظمة الهاتف (IP PBX) ومعدات الشبكات (راوترات، سويتشات، أكسس بوينت) وأنظمة المؤتمرات المرئية وحلول الاتصال الموحد.</p>
+        <div class="plan-card">
+            <span class="plan-type">إنترنت</span>
+            <h3>باقات الإنترنت والبيانات</h3>
+            <p>باقات متنوعة تناسب كل الاحتياجات:</p>
+            <ul>
+                <li>باقات يومية تبدأ من 250 فلس</li>
+                <li>باقات أسبوعية بأسعار مخفضة</li>
+                <li>باقات شهرية بسعة بيانات كبيرة</li>
+                <li>إنترنت منزلي (5G و 4G LTE)</li>
+                <li>باقات خاصة للطلاب والشباب</li>
+            </ul>
         </div>
-        <div class="service-card">
-            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.82-4 4.02-4h.14C6.74 7.65 9.14 6 12 6c3.53 0 6.26 2.61 6.59 6h.41c1.66 0 3 1.34 3 3s-1.34 3-3 3z"/></svg>
-            <h3>البنية التحتية لتقنية المعلومات</h3>
-            <p>تصميم وإنشاء وتطوير البنية التحتية الكاملة لتقنية المعلومات من تمديد الشبكات والكابلات المهيكلة وغرف السيرفرات وأنظمة التبريد والطاقة الاحتياطية (UPS) وأنظمة المراقبة.</p>
+    </div>
+</section>
+
+<section class="content-section" id="tips">
+    <h2 class="section-title">نصائح وإرشادات مفيدة</h2>
+    <br>
+    <div class="tips-grid">
+        <div class="tip-card">
+            <h3>وفّر في فاتورتك</h3>
+            <p>راجع استهلاكك الشهري عبر تطبيق أوريدو بانتظام واختر الباقة المتناسبة مع استخدامك الفعلي. فعّل إشعارات الاستهلاك لتجنب الرسوم الإضافية.</p>
         </div>
-        <div class="service-card">
-            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>
-            <h3>الأمن السيبراني</h3>
-            <p>حلول أمن المعلومات والحماية من الاختراقات وجدران الحماية (Firewalls) وأنظمة كشف التسلل وحلول النسخ الاحتياطي واستعادة البيانات لحماية بياناتك وأعمالك.</p>
+        <div class="tip-card">
+            <h3>احمِ حسابك وشريحتك</h3>
+            <p>فعّل رمز PIN لشريحتك ولا تشارك بياناتك مع أحد. استخدم كلمة مرور قوية لحساب أوريدو وفعّل التحقق بخطوتين لحماية حسابك.</p>
         </div>
-        <div class="service-card">
-            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41L9.25 5.35c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-            <h3>الدعم الفني والصيانة</h3>
-            <p>خدمات الدعم الفني والصيانة الدورية والوقائية لأجهزة الحاسب والشبكات والخوادم مع عقود صيانة سنوية وخدمة استجابة سريعة لضمان استمرارية أعمالك.</p>
+        <div class="tip-card">
+            <h3>تابع العروض والخصومات</h3>
+            <p>تابع تطبيق أوريدو وحساباتهم على إنستغرام وتويتر للاطلاع على أحدث العروض الحصرية والخصومات الموسمية.</p>
+        </div>
+        <div class="tip-card">
+            <h3>إعدادات التجوال الدولي</h3>
+            <p>قبل السفر فعّل باقة التجوال المناسبة من التطبيق. أوريدو تقدم باقات تجوال لأغلب الوجهات بأسعار أفضل من التجوال العادي.</p>
+        </div>
+        <div class="tip-card">
+            <h3>نقل رقمك إلى أوريدو</h3>
+            <p>إذا أردت الانتقال لأوريدو مع الحفاظ على رقمك الحالي، اطلب نقل الرقم (MNP) بزيارة أحد فروع أوريدو مع هويتك الكويتية.</p>
+        </div>
+        <div class="tip-card">
+            <h3>أرقام خدمة العملاء</h3>
+            <p>للدعم الفوري اتصل على 121 من خط أوريدو أو 1805555 من أي خط آخر. الدردشة المباشرة متاحة عبر التطبيق والموقع الرسمي.</p>
         </div>
     </div>
 </section>
@@ -202,146 +294,34 @@
 <section class="about-section" id="about">
     <div class="about-card">
         <h2 class="section-title">من نحن</h2>
-        <p>سيانوتي لتقنية المعلومات والاتصالات ش.م.ح هي شركة منطقة حرة مرخصة من مناطق دبي الاقتصادية المتكاملة (DIEZ) - دبي سيليكون أوسيس (DSO) برقم رخصة 93021. نعمل في مجال تجارة أجهزة الحاسب ولوازمه، وتجارة نظم وبرامج الحاسب وأجهزة الاتصال، وإنشاء البنية التحتية لتقنية المعلومات.</p>
-        <div class="info-grid">
-            <div class="info-item">
-                <div class="info-label">الاسم التجاري</div>
-                <div class="info-value">سيانوتي لتقنية المعلومات والاتصالات</div>
-            </div>
-            <div class="info-item">
-                <div class="info-label">رقم الرخصة</div>
-                <div class="info-value">93021</div>
-            </div>
-            <div class="info-item">
-                <div class="info-label">الشكل القانوني</div>
-                <div class="info-value">شركة منطقة حرة (ش.م.ح)</div>
-            </div>
-            <div class="info-item">
-                <div class="info-label">سلطة الإصدار</div>
-                <div class="info-value">مناطق دبي الاقتصادية المتكاملة - DSO</div>
-            </div>
-            <div class="info-item">
-                <div class="info-label">المقر الرئيسي</div>
-                <div class="info-value">دبي سيليكون أوسيس، دبي، الإمارات</div>
-            </div>
-            <div class="info-item">
-                <div class="info-label">المدير</div>
-                <div class="info-value">أنس عماد الدين مدور</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="why-section" id="why">
-    <h2 class="section-title">لماذا تختار سيانوتي؟</h2>
-    <br>
-    <div class="why-grid">
-        <div class="why-card">
-            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-            <h3>شركة مرخصة رسمياً</h3>
-            <p>شركة منطقة حرة مسجلة ومرخصة رسمياً من مناطق دبي الاقتصادية المتكاملة (DIEZ) في دبي سيليكون أوسيس.</p>
-        </div>
-        <div class="why-card">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-            <h3>منتجات أصلية</h3>
-            <p>نوفر منتجات أصلية بضمان رسمي من أبرز العلامات التجارية العالمية في مجال التقنية والاتصالات.</p>
-        </div>
-        <div class="why-card">
-            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-            <h3>دعم فني سريع</h3>
-            <p>فريق دعم فني متخصص يقدم استجابة سريعة وحلول فعّالة لضمان استمرارية أعمالك بأقل وقت توقف.</p>
-        </div>
-        <div class="why-card">
-            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            <h3>موقع استراتيجي</h3>
-            <p>مقرنا في دبي سيليكون أوسيس - مركز التقنية والابتكار في دبي، مما يتيح لنا الوصول السريع للعملاء في الإمارات والخليج.</p>
-        </div>
+        <p>سيانوتي لتقنية المعلومات والاتصالات ش.م.ح هي شركة منطقة حرة مرخصة من مناطق دبي الاقتصادية المتكاملة (DIEZ) - دبي سيليكون أوسيس برقم رخصة 93021. يقدم هذا الموقع دليلاً إرشادياً مستقلاً يوضح لمستخدمي أوريدو الكويت كيفية تعبئة الرصيد وسداد الفواتير واختيار الباقات من خلال القنوات الرسمية. لا نقوم بتحصيل أي مدفوعات أو معالجة عمليات تعبئة أو شحن مباشرة.</p>
     </div>
 </section>
 
 <section class="faq-section" id="faq">
     <h2 class="section-title">الأسئلة الشائعة</h2>
     <br>
-
-    <div class="faq-item">
-        <button class="faq-question">
-            <span>ما هي الخدمات التي تقدمها سيانوتي؟</span>
-            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner">نقدم خدمات متكاملة في مجال تقنية المعلومات تشمل: تجارة أجهزة الحاسب ولوازمه، توفير نظم وبرامج الحاسب وأجهزة الاتصال، وإنشاء وتطوير البنية التحتية لتقنية المعلومات للشركات والمؤسسات.</div></div>
-    </div>
-
-    <div class="faq-item">
-        <button class="faq-question">
-            <span>أين يقع مقر الشركة؟</span>
-            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner">مقر الشركة في دبي سيليكون أوسيس (DSO)، دبي، الإمارات العربية المتحدة - وهو مركز التقنية والابتكار الرائد في المنطقة.</div></div>
-    </div>
-
-    <div class="faq-item">
-        <button class="faq-question">
-            <span>هل الشركة مرخصة رسمياً؟</span>
-            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner">نعم، سيانوتي لتقنية المعلومات والاتصالات ش.م.ح هي شركة منطقة حرة مرخصة رسمياً من مناطق دبي الاقتصادية المتكاملة (DIEZ) - دبي سيليكون أوسيس برقم رخصة 93021، سارية المفعول حتى 2027-09-27.</div></div>
-    </div>
-
-    <div class="faq-item">
-        <button class="faq-question">
-            <span>هل توفرون خدمات للشركات خارج الإمارات؟</span>
-            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner">نعم، كشركة منطقة حرة يمكننا تقديم خدماتنا ومنتجاتنا للشركات في دول الخليج والشرق الأوسط. نوفر حلول الشحن والتوصيل الدولي للأجهزة والمعدات.</div></div>
-    </div>
-
-    <div class="faq-item">
-        <button class="faq-question">
-            <span>كيف يمكنني طلب عرض سعر؟</span>
-            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner">يمكنك التواصل معنا عبر البريد الإلكتروني newdso@ifza.ae أو الاتصال على +971-503124863 لمناقشة متطلباتك والحصول على عرض سعر مخصص. فريقنا سيرد عليك في أقرب وقت.</div></div>
-    </div>
-
-    <div class="faq-item">
-        <button class="faq-question">
-            <span>هل توفرون ضمان على المنتجات؟</span>
-            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner">نعم، جميع المنتجات التي نوفرها تأتي بضمان رسمي من الشركة المصنعة. تختلف مدة الضمان حسب نوع المنتج والعلامة التجارية. نقدم أيضاً عقود صيانة سنوية للشركات.</div></div>
-    </div>
-
-    <div class="faq-item">
-        <button class="faq-question">
-            <span>هل تقدمون خدمات تركيب وإعداد الأنظمة؟</span>
-            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner">نعم، نقدم خدمات التركيب والإعداد والتشغيل لجميع الأنظمة والمعدات التي نوفرها. يشمل ذلك تركيب الشبكات والخوادم وأنظمة الاتصالات وتدريب الموظفين على استخدامها.</div></div>
-    </div>
+    <div class="faq-item"><button class="faq-question"><span>ما هو هذا الموقع وما الخدمة التي يقدمها؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">هذا الموقع دليل إرشادي مستقل تديره شركة سيانوتي لتقنية المعلومات والاتصالات ش.م.ح. يهدف لتقديم معلومات شاملة ومفيدة حول خدمات أوريدو الكويت مثل تعبئة الرصيد وسداد الفواتير واختيار الباقات. الموقع لا يقوم بأي عمليات مالية أو تعبئة مباشرة.</div></div></div>
+    <div class="faq-item"><button class="faq-question"><span>هل هذا الموقع تابع لأوريدو أو وكيل رسمي؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">لا، هذا الموقع منصة مستقلة تماماً وغير تابعة لشركة أوريدو، ولا يمثلها أو يعمل كوكيل رسمي لها. نحن نقدم معلومات إرشادية فقط لمساعدة المستخدمين.</div></div></div>
+    <div class="faq-item"><button class="faq-question"><span>من المسؤول عن إدارة هذا الموقع؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">يُدار بواسطة شركة سيانوتي لتقنية المعلومات والاتصالات ش.م.ح، شركة منطقة حرة مرخصة من مناطق دبي الاقتصادية المتكاملة (DIEZ) - دبي سيليكون أوسيس برقم رخصة 93021. المدير: أنس عماد الدين مدور.</div></div></div>
+    <div class="faq-item"><button class="faq-question"><span>كيف يمكنني تعبئة رصيد أوريدو الكويت؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">يمكنك تعبئة رصيدك عبر عدة طرق رسمية: تطبيق أوريدو، الموقع الرسمي، بطاقات الشحن من منافذ البيع، أجهزة الخدمة الذاتية، التطبيقات المصرفية، أو عبر كود *122#. اقرأ القسم التفصيلي أعلاه لمعرفة المزيد.</div></div></div>
+    <div class="faq-item"><button class="faq-question"><span>ما الفرق بين الدفع المسبق والفوترة الشهرية؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">الدفع المسبق (بريبيد) يتطلب تعبئة الرصيد مسبقاً ويمنحك تحكماً كاملاً بالإنفاق بدون عقد. الفوترة الشهرية (بوستبيد) تعمل بفاتورة شهرية ثابتة وتوفر حزم أكبر مع إمكانية اقتناء أجهزة بالتقسيط.</div></div></div>
+    <div class="faq-item"><button class="faq-question"><span>هل يمكنني تعبئة رصيد لرقم آخر؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">نعم، تتيح معظم طرق التعبئة إمكانية شحن رصيد لرقم آخر. عبر التطبيق أو الموقع الرسمي يمكنك إدخال رقم المستفيد، وعبر كود *122* يمكنك تحويل رصيد مباشرة.</div></div></div>
+    <div class="faq-item"><button class="faq-question"><span>هل يجمع هذا الموقع مدفوعات أو بيانات بنكية؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">لا، هذا الموقع لا يجمع أي مدفوعات ولا يطلب أو يخزن بيانات البطاقات البنكية أو المعلومات المالية. الموقع يقدم معلومات إرشادية فقط.</div></div></div>
+    <div class="faq-item"><button class="faq-question"><span>كيف أتواصل مع خدمة عملاء أوريدو الكويت؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">اتصل على 121 من خط أوريدو أو 1805555 من أي خط آخر. تتوفر أيضاً الدردشة المباشرة عبر تطبيق أوريدو والموقع الرسمي وحساباتهم على وسائل التواصل الاجتماعي.</div></div></div>
+    <div class="faq-item"><button class="faq-question"><span>كيف أتواصل مع إدارة هذا الموقع؟</span><svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><div class="faq-answer"><div class="faq-answer-inner">يمكنك التواصل مع إدارة شركة سيانوتي عبر البريد الإلكتروني newdso@ifza.ae أو الهاتف +971-503124863.</div></div></div>
 </section>
 
-<section class="cta-section">
-    <h2>جاهز لتطوير بنيتك التحتية التقنية؟</h2>
-    <p>تواصل معنا اليوم للحصول على استشارة مجانية وعرض سعر مخصص يناسب احتياجات عملك.</p>
-    <a href="#contact" class="cta-btn">تواصل معنا الآن</a>
-</section>
-
-<section class="legal-section" id="legal" style="margin-top:50px">
+<section class="legal-section" id="legal">
     <h2 class="section-title">الصفحات القانونية</h2>
     <br>
+    <div class="disclaimer-box">
+        <strong>إخلاء مسؤولية:</strong> هذا الموقع دليل إرشادي مستقل تديره شركة سيانوتي لتقنية المعلومات والاتصالات ش.م.ح (رخصة رقم: 93021). لا يمثل أوريدو ولا يرتبط بها عبر أي شراكة أو وكالة رسمية. الموقع لا يجمع مدفوعات ولا يعالج عمليات تعبئة مباشرة. جميع الأسماء والعلامات التجارية والشعارات المذكورة ملك لأصحابها.
+    </div>
     <div class="legal-links">
-        <a href="terms.html" class="legal-link">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 20V4h5v5c0 .55.45 1 1 1h5v10H6z"/></svg>
-            الشروط والأحكام
-        </a>
-        <a href="privacy.html" class="legal-link">
-            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>
-            سياسة الخصوصية
-        </a>
-        <a href="disclaimer.html" class="legal-link">
-            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-            إخلاء المسؤولية
-        </a>
+        <a href="terms.html" class="legal-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 20V4h5v5c0 .55.45 1 1 1h5v10H6z"/></svg>الشروط والأحكام</a>
+        <a href="privacy.html" class="legal-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>سياسة الخصوصية</a>
+        <a href="disclaimer.html" class="legal-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>إخلاء المسؤولية</a>
     </div>
 </section>
 
@@ -349,75 +329,48 @@
     <div class="footer-content">
         <div class="footer-col">
             <h3>معلومات الشركة</h3>
-            <div class="footer-info-item">
-                <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
-                <div><strong>سيانوتي لتقنية المعلومات والاتصالات ش.م.ح</strong></div>
-            </div>
-            <div class="footer-info-item">
-                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
-                <div>رقم الرخصة: 93021 | DIEZ - DSO</div>
-            </div>
-            <div class="footer-info-item">
-                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                <div>دبي سيليكون أوسيس (DSO)، دبي، الإمارات</div>
-            </div>
+            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg><div><strong>سيانوتي لتقنية المعلومات والاتصالات ش.م.ح</strong></div></div>
+            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg><div>رخصة رقم: 93021 | DIEZ - DSO</div></div>
+            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><div>دبي سيليكون أوسيس (DSO)، دبي، الإمارات</div></div>
         </div>
         <div class="footer-col">
             <h3>تواصل معنا</h3>
-            <div class="footer-info-item">
-                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                <div><a href="mailto:newdso@ifza.ae">newdso@ifza.ae</a></div>
-            </div>
-            <div class="footer-info-item">
-                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                <div><a href="tel:+971503124863" dir="ltr">+971-503124863</a></div>
-            </div>
-            <div class="footer-info-item">
-                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 7c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg>
-                <div>المدير: أنس عماد الدين مدور</div>
-            </div>
+            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><div><a href="mailto:newdso@ifza.ae">newdso@ifza.ae</a></div></div>
+            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><div><a href="tel:+971503124863" dir="ltr">+971-503124863</a></div></div>
+            <div class="footer-info-item"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 7c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg><div>المدير: أنس عماد الدين مدور</div></div>
         </div>
         <div class="footer-col">
             <h3>روابط سريعة</h3>
             <ul>
-                <li><a href="#services">خدماتنا</a></li>
-                <li><a href="#about">من نحن</a></li>
-                <li><a href="#why">لماذا نحن</a></li>
+                <li><a href="#guide">دليل الشحن</a></li>
+                <li><a href="#plans">الباقات والخطط</a></li>
+                <li><a href="#tips">نصائح وإرشادات</a></li>
                 <li><a href="#faq">الأسئلة الشائعة</a></li>
                 <li><a href="#legal">الصفحات القانونية</a></li>
             </ul>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>&copy; 2026 سيانوتي لتقنية المعلومات والاتصالات ش.م.ح - جميع الحقوق محفوظة | رخصة رقم: 93021 | DIEZ - DSO</p>
+        <p class="footer-disclaimer">إخلاء مسؤولية: هذا الموقع دليل إرشادي مستقل تديره شركة سيانوتي لتقنية المعلومات والاتصالات ش.م.ح (رخصة رقم: 93021). لا يمثل أوريدو ولا يرتبط بها. الموقع لا يجمع مدفوعات ولا يعالج عمليات تعبئة. جميع العلامات التجارية ملك لأصحابها.</p>
+        <p>&copy; 2026 سيانوتي لتقنية المعلومات والاتصالات ش.م.ح - جميع الحقوق محفوظة</p>
     </div>
 </footer>
 
 <div class="floating-banner" id="floatingBanner">
     <button class="floating-banner-close" id="closeBanner">&times;</button>
     <strong>سيانوتي لتقنية المعلومات والاتصالات ش.م.ح</strong><br>
-    رخصة رقم: <span>93021</span> | مناطق دبي الاقتصادية المتكاملة - دبي سيليكون أوسيس | المدير: أنس عماد الدين مدور
+    رخصة رقم: <span>93021</span> | مناطق دبي الاقتصادية المتكاملة - دبي سيليكون أوسيس
 </div>
 
 <script>
-    const menuBtn=document.getElementById('menuBtn'),sideMenu=document.getElementById('sideMenu'),menuOverlay=document.getElementById('menuOverlay'),menuClose=document.getElementById('menuClose');
-    function openMenu(){sideMenu.classList.add('active');menuOverlay.classList.add('active')}
-    function closeMenu(){sideMenu.classList.remove('active');menuOverlay.classList.remove('active')}
-    menuBtn.addEventListener('click',openMenu);
-    menuClose.addEventListener('click',closeMenu);
-    menuOverlay.addEventListener('click',closeMenu);
-    document.querySelectorAll('.side-menu a').forEach(l=>l.addEventListener('click',closeMenu));
-    document.querySelectorAll('.faq-question').forEach(btn=>{
-        btn.addEventListener('click',()=>{
-            const item=btn.parentElement,answer=item.querySelector('.faq-answer'),isActive=item.classList.contains('active');
-            document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('active');i.querySelector('.faq-answer').style.maxHeight=null});
-            if(!isActive){item.classList.add('active');answer.style.maxHeight=answer.scrollHeight+'px'}
-        });
-    });
-    document.querySelectorAll('a[href^="#"]').forEach(a=>{
-        a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});
-    });
-    document.getElementById('closeBanner').addEventListener('click',function(){document.getElementById('floatingBanner').style.display='none'});
+const menuBtn=document.getElementById('menuBtn'),sideMenu=document.getElementById('sideMenu'),menuOverlay=document.getElementById('menuOverlay'),menuClose=document.getElementById('menuClose');
+function openMenu(){sideMenu.classList.add('active');menuOverlay.classList.add('active')}
+function closeMenu(){sideMenu.classList.remove('active');menuOverlay.classList.remove('active')}
+menuBtn.addEventListener('click',openMenu);menuClose.addEventListener('click',closeMenu);menuOverlay.addEventListener('click',closeMenu);
+document.querySelectorAll('.side-menu a').forEach(l=>l.addEventListener('click',closeMenu));
+document.querySelectorAll('.faq-question').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.parentElement,answer=item.querySelector('.faq-answer'),isActive=item.classList.contains('active');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('active');i.querySelector('.faq-answer').style.maxHeight=null});if(!isActive){item.classList.add('active');answer.style.maxHeight=answer.scrollHeight+'px'}})});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+document.getElementById('closeBanner').addEventListener('click',function(){document.getElementById('floatingBanner').style.display='none'});
 </script>
 </body>
 </html>
