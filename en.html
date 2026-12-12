@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyanoti - IT & Communications Solutions | Dubai Silicon Oasis</title>
+    <meta name="description" content="Cyanoti for Information Technology and Communications FZC - Licensed free zone company in Dubai Silicon Oasis No. 93021. Computer hardware, software, communications equipment, and IT infrastructure.">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f5f5f5;color:#333;line-height:1.7}
+        .header{background:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
+        .hamburger{cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:8px;background:none;border:none}
+        .hamburger span{display:block;width:28px;height:3px;background:#00838f;border-radius:2px;transition:.3s}
+        .header-logo{font-size:1.3rem;font-weight:700;color:#00838f}
+        .lang-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border:2px solid #00838f;border-radius:25px;background:none;color:#00838f;font-weight:600;font-size:.9rem;transition:.3s;text-decoration:none}
+        .lang-toggle:hover{background:#00838f;color:#fff}
+        .lang-toggle svg{width:20px;height:20px;fill:currentColor}
+        .identity-bar{background:#f0fdfa;border-bottom:1px solid #b2dfdb;padding:10px 20px;text-align:center;font-size:.85rem;color:#555}
+        .identity-bar strong{color:#00695c}
+        .side-menu-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:2000}
+        .side-menu-overlay.active{display:block}
+        .side-menu{position:fixed;top:0;left:-300px;width:300px;height:100%;background:#fff;z-index:2001;transition:left .3s ease;padding:30px 20px;overflow-y:auto}
+        .side-menu.active{left:0}
+        .side-menu-close{font-size:1.8rem;cursor:pointer;color:#00838f;background:none;border:none;margin-bottom:25px}
+        .side-menu ul{list-style:none}
+        .side-menu ul li{padding:12px 0;border-bottom:1px solid #eee}
+        .side-menu ul li a{text-decoration:none;color:#333;font-size:1rem;font-weight:500;transition:.3s}
+        .side-menu ul li a:hover{color:#00838f}
+
+        .hero{background:linear-gradient(135deg,#004d56 0%,#00838f 50%,#0097a7 100%);color:#fff;padding:70px 20px 60px;text-align:center;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);pointer-events:none}
+        .hero h1{font-size:2.2rem;margin-bottom:12px;font-weight:800;position:relative}
+        .hero p{font-size:1.05rem;opacity:.92;max-width:700px;margin:0 auto 10px;position:relative}
+        .hero-subtitle{font-size:1.1rem;opacity:.8;margin-bottom:30px}
+        .hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px;position:relative}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:30px;font-size:.88rem;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+        .hero-badge svg{width:18px;height:18px;fill:#fff;flex-shrink:0}
+
+        .section-title{font-size:1.5rem;font-weight:700;color:#333;margin-bottom:20px;text-align:center;position:relative}
+        .section-title::after{content:'';display:block;width:60px;height:4px;background:#00838f;margin:12px auto 0;border-radius:2px}
+
+        .services-section{max-width:1000px;margin:50px auto;padding:0 20px}
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+        .service-card{background:#fff;border-radius:16px;padding:35px 28px;box-shadow:0 2px 15px rgba(0,0,0,.05);transition:.3s;border:1px solid #e0f2f1;position:relative;overflow:hidden}
+        .service-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:#00838f;border-radius:2px 0 0 2px}
+        .service-card:hover{box-shadow:0 8px 30px rgba(0,131,143,.12);transform:translateY(-4px)}
+        .service-card svg{width:48px;height:48px;fill:#00838f;margin-bottom:16px}
+        .service-card h3{font-size:1.15rem;font-weight:700;color:#333;margin-bottom:10px}
+        .service-card p{font-size:.93rem;color:#666;line-height:1.8}
+
+        .about-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .about-card{background:#fff;border-radius:16px;padding:40px 30px;box-shadow:0 2px 15px rgba(0,0,0,.06)}
+        .about-card p{text-align:center;color:#555;font-size:1.02rem;line-height:1.9}
+
+        .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px}
+        .info-item{background:#f0fdfa;border-radius:12px;padding:20px;text-align:center;border:1px solid #b2dfdb}
+        .info-item .info-label{font-size:.82rem;color:#00838f;font-weight:600;margin-bottom:4px}
+        .info-item .info-value{font-size:.95rem;color:#333;font-weight:700}
+
+        .why-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+        .why-card{background:#fff;border-radius:12px;padding:28px 24px;box-shadow:0 1px 10px rgba(0,0,0,.04);border-left:4px solid #00838f;text-align:center}
+        .why-card svg{width:40px;height:40px;fill:#00838f;margin-bottom:12px}
+        .why-card h3{font-size:1.05rem;font-weight:700;color:#333;margin-bottom:8px}
+        .why-card p{font-size:.92rem;color:#666;line-height:1.7}
+
+        .faq-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .faq-item{background:#fff;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.04);overflow:hidden}
+        .faq-question{width:100%;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;cursor:pointer;font-size:1rem;font-weight:600;color:#333;text-align:left;transition:.3s}
+        .faq-question:hover{background:#f0fdfa}
+        .faq-question .arrow{width:20px;height:20px;fill:#00838f;transition:transform .3s;flex-shrink:0;margin-left:15px}
+        .faq-item.active .faq-question .arrow{transform:rotate(180deg)}
+        .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}
+        .faq-answer-inner{padding:0 24px 20px;color:#666;line-height:1.8;font-size:.95rem}
+
+        .cta-section{background:linear-gradient(135deg,#004d56,#00838f);padding:50px 20px;text-align:center;color:#fff}
+        .cta-section h2{font-size:1.5rem;font-weight:700;margin-bottom:12px}
+        .cta-section p{font-size:1.05rem;opacity:.9;max-width:600px;margin:0 auto 25px}
+        .cta-btn{display:inline-block;padding:14px 36px;background:#fff;color:#00838f;border-radius:10px;font-size:1.1rem;font-weight:700;text-decoration:none;transition:.3s}
+        .cta-btn:hover{background:#e0f2f1;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+
+        .legal-section{max-width:900px;margin:0 auto 50px;padding:0 20px}
+        .legal-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+        .legal-link{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#fff;border-radius:10px;text-decoration:none;color:#333;font-weight:500;box-shadow:0 1px 8px rgba(0,0,0,.04);transition:.3s}
+        .legal-link:hover{box-shadow:0 4px 15px rgba(0,0,0,.1);color:#00838f}
+        .legal-link svg{width:18px;height:18px;fill:#00838f;flex-shrink:0}
+
+        .footer{background:#0d2b2f;color:#ccc;padding:50px 20px 30px}
+        .footer-content{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+        .footer-col h3{color:#fff;font-size:1.1rem;margin-bottom:18px;position:relative}
+        .footer-col h3::after{content:'';display:block;width:40px;height:3px;background:#00838f;margin-top:8px;border-radius:2px}
+        .footer-col p,.footer-col a{color:#aaa;font-size:.95rem;line-height:2;text-decoration:none;transition:.3s}
+        .footer-col a:hover{color:#4dd0e1}
+        .footer-col ul{list-style:none}
+        .footer-col ul li a{display:block}
+        .footer-info-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+        .footer-info-item svg{width:18px;height:18px;fill:#4dd0e1;flex-shrink:0;margin-top:4px}
+        .footer-bottom{max-width:1100px;margin:30px auto 0;padding-top:20px;border-top:1px solid #1a3f44;text-align:center;font-size:.85rem;color:#7a9a9e}
+
+        .floating-banner{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#555;padding:12px 50px 12px 20px;font-size:.82rem;line-height:1.6;text-align:center;z-index:9999;box-shadow:0 -2px 15px rgba(0,0,0,.08);border-top:1px solid rgba(0,0,0,.06)}
+        .floating-banner strong{color:#00695c}
+        .floating-banner span{color:#00838f;font-weight:700}
+        .floating-banner-close{position:absolute;top:50%;right:16px;transform:translateY(-50%);background:none;border:none;color:#999;font-size:1.3rem;cursor:pointer;padding:4px 8px;line-height:1}
+        .floating-banner-close:hover{color:#333}
+
+        @media(max-width:768px){
+            .hero h1{font-size:1.6rem}
+            .hero p{font-size:.95rem}
+            .section-title{font-size:1.3rem}
+            .footer-content{grid-template-columns:1fr;gap:30px}
+            .hero-badges{flex-direction:column;align-items:center}
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <button class="hamburger" id="menuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="header-logo">CYANOTI</div>
+    <a href="index.html" class="lang-toggle">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        AR
+    </a>
+</header>
+
+<div class="identity-bar">
+    <strong>Cyanoti for Information Technology and Communications FZC</strong> | License No: 93021 | Dubai Silicon Oasis, UAE
+</div>
+
+<div class="side-menu-overlay" id="menuOverlay"></div>
+<nav class="side-menu" id="sideMenu">
+    <button class="side-menu-close" id="menuClose">&times;</button>
+    <ul>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#legal">Legal Pages</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h1>Cyanoti for IT & Communications</h1>
+    <p class="hero-subtitle">Your Technology Partner in Dubai Silicon Oasis</p>
+    <p>We provide comprehensive IT solutions from computer hardware, software, and communication systems, with specialized expertise in designing and building IT infrastructure for businesses and organizations.</p>
+    <div class="hero-badges">
+        <div class="hero-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            Licensed Free Zone Company
+        </div>
+        <div class="hero-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Dubai Silicon Oasis
+        </div>
+        <div class="hero-badge">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
+            License No. 93021
+        </div>
+    </div>
+</section>
+
+<section class="services-section" id="services">
+    <h2 class="section-title">Our Services & Products</h2>
+    <br>
+    <div class="services-grid">
+        <div class="service-card">
+            <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            <h3>Computer Hardware & Accessories</h3>
+            <p>Supply of desktop computers, laptops, servers, and accessories including monitors, printers, storage units, and peripherals with top specifications and competitive prices from leading global brands.</p>
+        </div>
+        <div class="service-card">
+            <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+            <h3>Software Systems & Solutions</h3>
+            <p>Trading and supply of operating systems, specialized software, business management solutions (ERP), cybersecurity programs, and software licenses of all types for businesses and individuals.</p>
+        </div>
+        <div class="service-card">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            <h3>Communications Equipment</h3>
+            <p>Latest communication devices and equipment including IP PBX phone systems, networking equipment (routers, switches, access points), video conferencing systems, and unified communications solutions.</p>
+        </div>
+        <div class="service-card">
+            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.82-4 4.02-4h.14C6.74 7.65 9.14 6 12 6c3.53 0 6.26 2.61 6.59 6h.41c1.66 0 3 1.34 3 3s-1.34 3-3 3z"/></svg>
+            <h3>IT Infrastructure</h3>
+            <p>Design, build, and develop complete IT infrastructure including network cabling, structured cabling, server rooms, cooling systems, UPS power backup, and surveillance systems.</p>
+        </div>
+        <div class="service-card">
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>
+            <h3>Cybersecurity</h3>
+            <p>Information security solutions including intrusion protection, firewalls, intrusion detection systems, backup solutions, and disaster recovery to protect your data and business.</p>
+        </div>
+        <div class="service-card">
+            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41L9.25 5.35c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+            <h3>Technical Support & Maintenance</h3>
+            <p>Technical support and preventive maintenance services for computers, networks, and servers with annual maintenance contracts and fast response service to ensure business continuity.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="about-card">
+        <h2 class="section-title">About Us</h2>
+        <p>Cyanoti for Information Technology and Communications FZC is a free zone company licensed by the Dubai Integrated Economic Zones Authority (DIEZ) - Dubai Silicon Oasis (DSO) under License No. 93021. We operate in computer hardware and accessories trading, computer systems, software and communication devices trading, and IT infrastructure development.</p>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Trade Name</div>
+                <div class="info-value">Cyanoti for IT & Communications</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">License Number</div>
+                <div class="info-value">93021</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Legal Form</div>
+                <div class="info-value">Free Zone Company (FZC)</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Issuing Authority</div>
+                <div class="info-value">DIEZ - Dubai Silicon Oasis</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Headquarters</div>
+                <div class="info-value">Dubai Silicon Oasis, Dubai, UAE</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Manager</div>
+                <div class="info-value">Anas Emad Aldeen Madour</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="why-section" id="why">
+    <h2 class="section-title">Why Choose Cyanoti?</h2>
+    <br>
+    <div class="why-grid">
+        <div class="why-card">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            <h3>Officially Licensed</h3>
+            <p>A registered and officially licensed free zone company by the Dubai Integrated Economic Zones Authority (DIEZ) in Dubai Silicon Oasis.</p>
+        </div>
+        <div class="why-card">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <h3>Genuine Products</h3>
+            <p>We supply genuine products with official warranty from leading global technology and communications brands.</p>
+        </div>
+        <div class="why-card">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            <h3>Fast Technical Support</h3>
+            <p>A specialized technical support team providing fast response and effective solutions to ensure business continuity with minimal downtime.</p>
+        </div>
+        <div class="why-card">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <h3>Strategic Location</h3>
+            <p>Headquartered in Dubai Silicon Oasis - Dubai's technology and innovation hub, enabling fast access to clients in the UAE and Gulf region.</p>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <br>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            <span>What services does Cyanoti offer?</span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">We offer comprehensive IT services including: computer hardware and accessories trading, software systems and communication devices supply, and IT infrastructure design and development for businesses and organizations.</div></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            <span>Where is the company located?</span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Our headquarters is in Dubai Silicon Oasis (DSO), Dubai, United Arab Emirates - the region's leading technology and innovation hub.</div></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            <span>Is the company officially licensed?</span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, Cyanoti for Information Technology and Communications FZC is a free zone company officially licensed by the Dubai Integrated Economic Zones Authority (DIEZ) - Dubai Silicon Oasis under License No. 93021, valid until 2027-09-27.</div></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            <span>Do you serve clients outside the UAE?</span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, as a free zone company we can serve businesses across the Gulf region and Middle East. We provide international shipping and delivery solutions for equipment and devices.</div></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            <span>How can I request a quote?</span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">You can contact us via email at newdso@ifza.ae or call +971-503124863 to discuss your requirements and get a custom quote. Our team will respond promptly.</div></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            <span>Do you offer warranty on products?</span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, all products we supply come with official manufacturer warranty. Warranty duration varies by product type and brand. We also offer annual maintenance contracts for businesses.</div></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            <span>Do you provide installation and setup services?</span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, we provide installation, setup, and commissioning services for all systems and equipment we supply. This includes network installation, server setup, communication systems, and staff training.</div></div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Ready to Upgrade Your IT Infrastructure?</h2>
+    <p>Contact us today for a free consultation and a custom quote tailored to your business needs.</p>
+    <a href="#contact" class="cta-btn">Contact Us Now</a>
+</section>
+
+<section class="legal-section" id="legal" style="margin-top:50px">
+    <h2 class="section-title">Legal Pages</h2>
+    <br>
+    <div class="legal-links">
+        <a href="terms-en.html" class="legal-link">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 20V4h5v5c0 .55.45 1 1 1h5v10H6z"/></svg>
+            Terms & Conditions
+        </a>
+        <a href="privacy-en.html" class="legal-link">
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>
+            Privacy Policy
+        </a>
+        <a href="disclaimer-en.html" class="legal-link">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            Disclaimer
+        </a>
+    </div>
+</section>
+
+<footer class="footer" id="contact">
+    <div class="footer-content">
+        <div class="footer-col">
+            <h3>Company Information</h3>
+            <div class="footer-info-item">
+                <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                <div><strong>Cyanoti for IT & Communications FZC</strong></div>
+            </div>
+            <div class="footer-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
+                <div>License No: 93021 | DIEZ - DSO</div>
+            </div>
+            <div class="footer-info-item">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <div>Dubai Silicon Oasis (DSO), Dubai, UAE</div>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h3>Contact Us</h3>
+            <div class="footer-info-item">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <div><a href="mailto:newdso@ifza.ae">newdso@ifza.ae</a></div>
+            </div>
+            <div class="footer-info-item">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <div><a href="tel:+971503124863">+971-503124863</a></div>
+            </div>
+            <div class="footer-info-item">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 7c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg>
+                <div>Manager: Anas Emad Aldeen Madour</div>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#legal">Legal Pages</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Cyanoti for Information Technology and Communications FZC - All Rights Reserved | License No: 93021 | DIEZ - DSO</p>
+    </div>
+</footer>
+
+<div class="floating-banner" id="floatingBanner">
+    <button class="floating-banner-close" id="closeBanner">&times;</button>
+    <strong>Cyanoti for Information Technology and Communications FZC</strong><br>
+    License No: <span>93021</span> | DIEZ - Dubai Silicon Oasis | Manager: Anas Emad Aldeen Madour
+</div>
+
+<script>
+    const menuBtn=document.getElementById('menuBtn'),sideMenu=document.getElementById('sideMenu'),menuOverlay=document.getElementById('menuOverlay'),menuClose=document.getElementById('menuClose');
+    function openMenu(){sideMenu.classList.add('active');menuOverlay.classList.add('active')}
+    function closeMenu(){sideMenu.classList.remove('active');menuOverlay.classList.remove('active')}
+    menuBtn.addEventListener('click',openMenu);
+    menuClose.addEventListener('click',closeMenu);
+    menuOverlay.addEventListener('click',closeMenu);
+    document.querySelectorAll('.side-menu a').forEach(l=>l.addEventListener('click',closeMenu));
+    document.querySelectorAll('.faq-question').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const item=btn.parentElement,answer=item.querySelector('.faq-answer'),isActive=item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('active');i.querySelector('.faq-answer').style.maxHeight=null});
+            if(!isActive){item.classList.add('active');answer.style.maxHeight=answer.scrollHeight+'px'}
+        });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});
+    });
+    document.getElementById('closeBanner').addEventListener('click',function(){document.getElementById('floatingBanner').style.display='none'});
+</script>
+</body>
+</html>
