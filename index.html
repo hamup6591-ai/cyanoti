@@ -19,6 +19,10 @@
         .identity-bar strong{color:#00695c}
         .disclaimer-banner{background:#fff8e1;border:2px solid #ffe082;padding:16px 24px;margin:0;font-size:.95rem;color:#555;line-height:1.8;text-align:center}
         .disclaimer-banner strong{color:#e65100}
+        .disclaimer-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+        .disclaimer-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:30px;font-size:.92rem;font-weight:700;text-decoration:none;transition:.3s;border:2px solid #00838f;color:#fff;background:#00838f}
+        .disclaimer-btn:hover{background:#006064;border-color:#006064}
+        .disclaimer-btn svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
         .side-menu-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:2000}
         .side-menu-overlay.active{display:block}
         .side-menu{position:fixed;top:0;right:-300px;width:300px;height:100%;background:#fff;z-index:2001;transition:right .3s ease;padding:30px 20px;overflow-y:auto}
@@ -121,6 +125,11 @@
 
 <div class="disclaimer-banner">
     <strong>إخلاء مسؤولية:</strong> هذا الموقع دليل إرشادي مستقل تديره <strong>شركة سيانوتي لتقنية المعلومات والاتصالات ش.م.ح</strong> (رخصة رقم: 93021) ولا يتبع لشركة أوريدو (Ooredoo) أو يمثلها رسمياً بأي شكل. جميع العلامات التجارية المذكورة ملك لأصحابها.
+    <div class="disclaimer-btns">
+        <a href="#guide" class="disclaimer-btn"><svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>تعبئة رصيد أوريدو</a>
+        <a href="#guide" class="disclaimer-btn"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>إعادة تعبئة أوريدو</a>
+        <a href="#bill-payment" class="disclaimer-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 15h8v2H8v-2zm0-4h8v2H8v-2z"/></svg>دفع فواتير أوريدو</a>
+    </div>
 </div>
 
 <div class="side-menu-overlay" id="menuOverlay"></div>
@@ -182,7 +191,7 @@
         </ul>
     </div>
 
-    <div class="info-card">
+    <div class="info-card" id="bill-payment">
         <h3>كيفية سداد فاتورة أوريدو</h3>
         <p>لمشتركي خطوط الفوترة (آجلة الدفع)، تتوفر عدة طرق لسداد الفاتورة:</p>
         <ul>
