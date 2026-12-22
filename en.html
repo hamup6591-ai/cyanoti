@@ -112,31 +112,12 @@
             .footer-content{grid-template-columns:1fr;gap:30px}
             .disclaimer-banner{font-size:.88rem;padding:14px 18px}
         }
-        .intro-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:5000;padding:20px}
-        .intro-overlay.hidden{display:none}
-        .intro-card{background:#fff;max-width:440px;width:100%;border-radius:16px;border-top:6px solid #ffeb3b;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:30px 24px 26px;text-align:center;position:relative}
-        .intro-card h3{color:#00838f;font-size:1.25rem;margin-bottom:12px;font-weight:800}
-        .intro-card p{color:#333;font-size:.9rem;line-height:1.75;margin-bottom:22px}
-        .intro-card p strong{color:#00838f}
-        .intro-close{position:absolute;top:10px;inset-inline-start:14px;background:none;border:none;font-size:1.7rem;line-height:1;color:#888;cursor:pointer}
-        .intro-close:hover{color:#00838f}
-        .intro-ok{background:#00838f;color:#fff;border:none;padding:11px 36px;border-radius:26px;font-size:1rem;font-weight:700;cursor:pointer;transition:.3s}
-        .intro-ok:hover{background:#00695c}
         .legal-notice{background:#fffde7;border-top:1px solid #ffe082;border-bottom:1px solid #ffe082;padding:12px 20px;font-size:.8rem;line-height:1.7;color:#444;text-align:center}
         .legal-notice p{max-width:900px;margin:0 auto}
         .legal-notice strong{color:#00838f}
     </style>
 </head>
 <body>
-
-<div class="intro-overlay" id="introOverlay">
-    <div class="intro-card">
-        <button class="intro-close" id="introClose" aria-label="Close">&times;</button>
-        <h3>Cyanoti for IT & Communications FZC</h3>
-        <p>This website is an independent informational guide operated by <strong>Cyanoti for IT & Communications FZC</strong> (License No: 93021), and is not affiliated with or representing Ooredoo.</p>
-        <button class="intro-ok" id="introOk">OK</button>
-    </div>
-</div>
 
 <header class="header">
     <button class="hamburger" id="menuBtn" aria-label="Menu">
@@ -414,8 +395,6 @@ menuBtn.addEventListener('click',openMenu);menuClose.addEventListener('click',cl
 document.querySelectorAll('.side-menu a').forEach(l=>l.addEventListener('click',closeMenu));
 document.querySelectorAll('.faq-question').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.parentElement,answer=item.querySelector('.faq-answer'),isActive=item.classList.contains('active');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('active');i.querySelector('.faq-answer').style.maxHeight=null});if(!isActive){item.classList.add('active');answer.style.maxHeight=answer.scrollHeight+'px'}})});
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
-document.getElementById('closeBanner').addEventListener('click',function(){document.getElementById('floatingBanner').style.display='none'});
-(function(){var o=document.getElementById('introOverlay');if(!o)return;function h(){o.classList.add('hidden')}document.getElementById('introClose').addEventListener('click',h);document.getElementById('introOk').addEventListener('click',h);o.addEventListener('click',function(e){if(e.target===o)h()})})();
-</script>
+document.getElementById('closeBanner').addEventListener('click',function(){document.getElementById('floatingBanner').style.display='none'});</script>
 </body>
 </html>
